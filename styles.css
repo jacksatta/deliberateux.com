@@ -3420,3 +3420,30 @@ a.chip:hover { border-color: var(--border2); }
   .nav-links li:has(a[href*="products"]), .nav-links > a[href*="products"] { display: none; }
   .brand-text, .brand span:not(.brand-icon) { font-size: 14px; }
 }
+
+
+/* ================================
+   Redacted client names
+   Deliberate confidential treatment: the underlying text is a
+   generic sector label (real client never ships to the page).
+   Blurred at rest, sharpens on hover/focus.
+================================= */
+.redact {
+  filter: blur(4.5px);
+  -webkit-filter: blur(4.5px);
+  transition: filter .28s var(--ease), -webkit-filter .28s var(--ease);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  padding-inline: 3px;
+  border-radius: 4px;
+}
+.redact:hover,
+.redact:focus-visible {
+  filter: blur(0);
+  -webkit-filter: blur(0);
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .redact { transition: none; }
+}
