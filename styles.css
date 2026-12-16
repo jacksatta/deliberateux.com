@@ -3447,3 +3447,106 @@ a.chip:hover { border-color: var(--border2); }
 @media (prefers-reduced-motion: reduce) {
   .redact { transition: none; }
 }
+
+
+/* ================================
+   Soft light style (airy, light type, pale ground).
+   Applies only when data-theme="light". Dark theme is unchanged.
+================================= */
+html[data-theme="light"] {
+  --bg: #f7f7f5; --bg2: #f7f7f5;
+  --panel: #ffffff; --panel2: #fbfbf9;
+  --border: rgba(11,11,15,0.08); --border2: rgba(11,11,15,0.12);
+  --text: #0b0b0f; --muted: #3a3a43; --faint: #5b5b66;
+  --shadow: 0 24px 70px rgba(11,11,15,0.08);
+  --shadow-soft: 0 8px 30px rgba(11,11,15,0.05);
+  --radius-lg: 32px; --radius-md: 22px; --radius-sm: 16px;
+  --max: 1120px; --pad: 40px;
+  --hairline: rgba(11,11,15,0.08);
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+html[data-theme="light"] body {
+  font-weight: 400; line-height: 1.7;
+  background:
+    radial-gradient(55% 38% at 92% -4%, rgba(170,150,255,0.20), transparent 70%),
+    radial-gradient(45% 34% at 102% 24%, rgba(255,170,160,0.15), transparent 70%),
+    radial-gradient(40% 30% at -6% 6%, rgba(150,200,255,0.14), transparent 70%),
+    #f7f7f5;
+  background-attachment: fixed;
+}
+html[data-theme="light"] .site-header { background: rgba(247,247,245,0.8); border-bottom: 1px solid var(--hairline); box-shadow: none; }
+html[data-theme="light"] .nav-links a { font-weight: 400; }
+html[data-theme="light"] .page { padding-top: 24px; }
+
+/* Hero: pale, left-aligned, big light headline; photo and lens removed */
+html[data-theme="light"] .hero { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+html[data-theme="light"] .hero-media { height: auto; min-height: 0; background: none; }
+html[data-theme="light"] .hero-media img,
+html[data-theme="light"] .hero-lens,
+html[data-theme="light"] .hero-lens-clone { display: none; }
+html[data-theme="light"] .hero-media::after { display: none; }
+html[data-theme="light"] .hero-content { position: static; transform: none !important; text-align: left; padding: 112px 0 88px; max-width: 880px; }
+html[data-theme="light"] .hero-title { color: var(--text); text-shadow: none; font-weight: 400; font-size: clamp(48px, 8vw, 92px); line-height: 1.0; letter-spacing: -0.055em; margin: 0 0 28px; }
+html[data-theme="light"] .hero-subtitle { color: var(--muted); text-shadow: none; font-size: 20px; line-height: 1.55; max-width: 56ch; margin: 0 0 36px; }
+html[data-theme="light"] .hero-chips { justify-content: flex-start; gap: 12px; }
+html[data-theme="light"] .hero .chip { padding: 12px 22px; font-size: 15px; background: #fff; color: var(--text); border: 1px solid var(--border2); text-shadow: none; box-shadow: none; }
+html[data-theme="light"] .hero .chip:first-child { background: #0b0b0f; color: #fff; border-color: #0b0b0f; }
+
+/* Sections: generous spacing, no heavy panels */
+html[data-theme="light"] .section { margin: 0; padding: 88px 0 24px; }
+html[data-theme="light"] .panel,
+html[data-theme="light"] .panel--work,
+html[data-theme="light"] .panel--writing,
+html[data-theme="light"] .panel--about,
+html[data-theme="light"] .panel--ao { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+html[data-theme="light"] .work-backdrop,
+html[data-theme="light"] .panel--work::after { display: none; }
+html[data-theme="light"] .section-head { margin-bottom: 40px; }
+html[data-theme="light"] .section-title { font-weight: 400; font-size: clamp(32px, 4.5vw, 52px); letter-spacing: -0.045em; line-height: 1.05; color: var(--text); text-shadow: none; }
+html[data-theme="light"] .section-kicker { font-size: 17px; color: var(--muted); text-shadow: none; margin-top: 12px; }
+html[data-theme="light"] .card-cta-link { font-size: 15px; color: var(--text); border: 1px solid var(--border2); background: #fff; border-radius: 999px; padding: 10px 18px; }
+
+/* Cards: white, rounded, soft shadow, room to breathe */
+html[data-theme="light"] .cards,
+html[data-theme="light"] .writing-cards { gap: 24px; }
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel--work .card,
+html[data-theme="light"] .card--writing { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); padding: 32px; backdrop-filter: none; color: var(--text); }
+html[data-theme="light"] .card:hover { box-shadow: 0 16px 50px rgba(11,11,15,0.09); transform: translateY(-2px); }
+html[data-theme="light"] .card--has-thumb::before,
+html[data-theme="light"] .card--has-thumb::after { display: none; }
+html[data-theme="light"] .card-metric { font-size: 40px; font-weight: 300; letter-spacing: -0.045em; line-height: 1.05; color: var(--text); margin: 0 0 14px; text-shadow: none; }
+html[data-theme="light"] .card-title { font-weight: 500; font-size: 19px; letter-spacing: -0.02em; color: var(--text); text-shadow: none; }
+html[data-theme="light"] .card-body { color: var(--muted); font-size: 15px; line-height: 1.65; text-shadow: none; }
+html[data-theme="light"] .card-cta { color: var(--text); font-weight: 500; }
+html[data-theme="light"] .site-footer { background: rgba(247,247,245,0.9); }
+html[data-theme="light"] .panel--work .section-title { color: var(--text); text-shadow: none; }
+html[data-theme="light"] .panel--work .section-kicker { color: var(--muted); text-shadow: none; }
+html[data-theme="light"] .panel--work .section-head { padding: 0; margin-bottom: 40px; }
+html[data-theme="light"] .panel--work .card .card-title,
+html[data-theme="light"] .panel--work .card .card-metric,
+html[data-theme="light"] .panel--work .card .card-cta { color: var(--text); }
+html[data-theme="light"] .panel--work .card .card-body { color: var(--muted); }
+html[data-theme="light"] .panel--writing .section-title,
+html[data-theme="light"] .panel--about .section-title,
+html[data-theme="light"] .panel--ao .section-title { color: var(--text); }
+html[data-theme="light"] .panel--writing .section-kicker,
+html[data-theme="light"] .panel--about .section-kicker,
+html[data-theme="light"] .panel--ao .section-kicker,
+html[data-theme="light"] .card--writing .card-body { color: var(--muted); }
+html[data-theme="light"] .panel--writing .card-cta-link,
+html[data-theme="light"] .panel--about .card-cta-link,
+html[data-theme="light"] .panel--ao .card-cta-link,
+html[data-theme="light"] .card--writing .card-title,
+html[data-theme="light"] .card--writing .card-cta { color: var(--text); }
+html[data-theme="light"] .panel--writing,
+html[data-theme="light"] .panel--about,
+html[data-theme="light"] .panel--ao,
+html[data-theme="light"] .panel--work { padding-left: 0; padding-right: 0; }
+html[data-theme="light"] .panel--writing .section-head,
+html[data-theme="light"] .panel--about .section-head,
+html[data-theme="light"] .panel--ao .section-head { padding: 0; }
+html[data-theme="light"] .card--writing:hover { background: #fff; }
+html[data-theme="light"] .cards, html[data-theme="light"] .writing-cards { padding: 0; }
+html[data-theme="light"] .page h1 { font-weight: 400; letter-spacing: -0.045em; }
+html[data-theme="light"] .page h2 { font-weight: 400; letter-spacing: -0.035em; }
