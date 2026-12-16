@@ -69,13 +69,18 @@
   ];
 
   function getInitialTheme() {
+	// 1) A saved choice (including any Theme Studio theme id) always wins.
 	const saved = localStorage.getItem(THEME_KEY);
-	if (saved === "light" || saved === "dark") return saved;
+	if (saved && /^[a-z][a-z0-9-]*$/i.test(saved)) return saved;
 
+	// 2) A custom theme already set on the page (not the dark/light defaults).
 	const attr = document.documentElement.getAttribute("data-theme");
-	if (attr === "light" || attr === "dark") return attr;
+	if (attr && /^[a-z][a-z0-9-]*$/i.test(attr) && attr !== "dark" && attr !== "light") return attr;
 
-	return "dark";
+	// 3) No choice yet: light by day, dark at night (7pm to 7am), or dark if the OS asks for it.
+	const osDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+	const h = new Date().getHours();
+	return (osDark || h >= 19 || h < 7) ? "dark" : "light";
   }
 
   function setTheme(theme) {
@@ -1135,7 +1140,8 @@
   }
 
   // ---------- boot ----------
-  setTheme(getInitialTheme());
+  // Apply without saving, so the day/night default keeps following the clock until the visitor picks a theme.
+  document.documentElement.setAttribute("data-theme", getInitialTheme());
 
   wireHeroIntro();
   injectHeader();
