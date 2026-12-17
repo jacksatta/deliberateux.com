@@ -3649,3 +3649,7 @@ html[data-theme="dark"] .page h2 { font-weight: 400; letter-spacing: -0.035em; }
 /* Flowchart: arrows readable on light backgrounds */
 html[data-theme="light"] .flow-arrow { stroke: rgba(11,11,15,0.35); }
 html[data-theme="light"] #arrowhead polygon { fill: rgba(11,11,15,0.35); }
+
+/* Primary hero CTA: saturated aqua */
+html[data-theme] .hero .chip:first-child { background: #00d4c8; color: #04201f; border-color: #00d4c8; font-weight: 500; box-shadow: 0 6px 22px rgba(0,212,200,.45); }
+html[data-theme] .hero .chip:first-child:hover { background: #19e6da; border-color: #19e6da; transform: translateY(-1px); }
