@@ -256,6 +256,13 @@
     .onboard-input::placeholder {
       color: #c4b9a8;
     }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--warm-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
 
     /* ── Summary / launch ──────────────────────────────────── */
     .summary-card {
@@ -502,6 +509,7 @@
       <h2>Name your organization</h2>
       <p class="step-desc">This is what your agents will call home. Make it yours.</p>
 
+      <label for="org-name" class="form-label">Organization name</label>
       <input type="text" class="onboard-input" id="org-name" placeholder="e.g. Bright Studio, Nomad Labs, The Workshop..." maxlength="60" autofocus />
 
       <div class="btn-row">
