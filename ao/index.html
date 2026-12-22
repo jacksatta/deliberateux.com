@@ -753,6 +753,7 @@
       border-bottom-color: rgba(0,0,0,0.04);
     }
   </style>
+  <script src="./loop-flags.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#architecture">Skip to content</a>
@@ -1371,6 +1372,26 @@
           });
       });
     })();
+  </script>
+  <script>
+  /* loop-W52: ao-landmarks (10%) — inject <main id="main-content"> + <nav aria-label="Main navigation"> */
+  (function(){
+    function apply(){
+      if (!window.LOOP_FLAGS) { setTimeout(apply,100); return; }
+      if (!window.LOOP_FLAGS.on('loop_ao_2026W52_landmarks')) return;
+      var c=document.querySelector('body>.container');
+      if(c&&!c.closest('main')){
+        var m=document.createElement('main'); m.id='main-content';
+        c.parentNode.insertBefore(m,c); m.appendChild(c);
+      }
+      var h=document.querySelector('.hero-ctas');
+      if(h&&!h.closest('nav')){
+        var n=document.createElement('nav'); n.setAttribute('aria-label','Main navigation');
+        h.parentNode.insertBefore(n,h); n.appendChild(h);
+      }
+    }
+    apply();
+  })();
   </script>
 </body>
 </html>
