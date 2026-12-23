@@ -143,6 +143,12 @@
     }
     .btn-ghost:hover { color: var(--text); }
 
+    .product-card--wide { display: grid; gap: 32px; align-items: center; }
+    .product-card--wide img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 50%; margin: 0 auto; }
+    @media (min-width: 720px) {
+      .product-card--wide { grid-column: 1 / -1; grid-template-columns: 1fr 260px; gap: 48px; }
+    }
+
     /* ── Agency model section ──────────────────────────────────── */
     .agency-section {
       padding: 40px 0 60px;
@@ -212,6 +218,27 @@
       </section>
 
       <div class="product-grid">
+
+        <!-- Set Solid -->
+        <div class="product-card product-card--wide reveal">
+          <div>
+            <div class="product-badge">
+              <span class="dot dot--beta"></span>
+              Coming soon · Free
+            </div>
+            <h2>Set Solid: Ledger</h2>
+            <p class="desc">A Garmin watch face that puts your whole day on one screen, with the time still first. Steps, heart rate, weather, daylight and battery, each in its own color.</p>
+            <div class="product-meta">
+              <span class="meta-chip">81 Garmin watches</span>
+              <span class="meta-chip">4 colors</span>
+              <span class="meta-chip">night mode</span>
+            </div>
+            <div class="product-actions">
+              <a href="/products/set-solid/" class="btn-primary-product">See the watch face →</a>
+            </div>
+          </div>
+          <img src="/assets/products/set-solid/ledger-signal.png" width="908" height="908" alt="The Ledger watch face at 10:09" />
+        </div>
 
         <!-- AO -->
         <div class="product-card reveal" style="transition-delay:80ms">

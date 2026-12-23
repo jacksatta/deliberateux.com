@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <script>(function(){try{var t=localStorage.getItem('dux-theme');if(!t||!/^[a-z][a-z0-9-]*$/i.test(t)){var d=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches,h=new Date().getHours();t=(d||h>=19||h<7)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9MSXWF3TX3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9MSXWF3TX3');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Set Solid: Ledger, a free Garmin watch face | Deliberate UX</title>
+  <meta name="description" content="Ledger puts steps, heart rate, weather, daylight and battery on one Garmin watch face, with the time still first. Free, for most round Garmin watches." />
+  <link rel="canonical" href="https://deliberateux.com/products/set-solid/" />
+  <meta property="og:title" content="Set Solid: Ledger" />
+  <meta property="og:description" content="A free Garmin watch face. Your whole day on one face." />
+  <meta property="og:image" content="https://deliberateux.com/assets/products/set-solid/og.png" />
+  <meta property="og:url" content="https://deliberateux.com/products/set-solid/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .ss-hero { display: grid; gap: 48px; align-items: center; padding: 56px 0 88px; }
+    .ss-hero > * { min-width: 0; }
+    .ss-over { color: var(--muted); font-size: 1rem; margin: 0 0 12px; }
+    .ss-hero h1 { font-size: clamp(3.4rem, 9vw, 6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.95; margin: 0 0 24px; }
+    .ss-lead { font-size: 1.25rem; line-height: 1.5; color: var(--muted); max-width: 30ch; margin: 0 0 32px; }
+    .ss-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+    .ss-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 600; background: var(--text); color: var(--bg); }
+    .ss-btn:hover { opacity: 0.88; color: var(--bg); }
+    .ss-link { color: var(--text); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+    .ss-status { color: var(--muted); font-size: 0.95rem; margin: 20px 0 0; }
+    .ss-face { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border-radius: 50%; }
+    .ss-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 24px 0 0; }
+    .ss-picks button { font: inherit; font-size: 0.95rem; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+    .ss-picks button[aria-pressed="true"] { color: var(--text); border-color: var(--muted); }
+    .ss-hero :focus-visible, .ss-sec :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    .ss-sec { border-top: 1px solid var(--border); padding: 56px 0 72px; }
+    .ss-sec h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 32px; }
+    .ss-facts { display: grid; gap: 28px 48px; margin: 0; }
+    .ss-facts dt { font-weight: 600; margin: 0 0 4px; }
+    .ss-facts dd { margin: 0; color: var(--muted); line-height: 1.55; max-width: 48ch; }
+    .ss-next { display: grid; gap: 48px; }
+    .ss-next figure { margin: 0; }
+    .ss-next img { display: block; width: 100%; max-width: 280px; height: auto; border-radius: 50%; }
+    .ss-next h3 { font-size: 1.2rem; font-weight: 600; margin: 24px 0 4px; }
+    .ss-next p, .ss-text { color: var(--muted); line-height: 1.55; margin: 0; max-width: 56ch; }
+    .ss-text + .ss-text { margin-top: 14px; }
+    .ss-text a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    @media (min-width: 800px) {
+      .ss-hero { grid-template-columns: 1fr 440px; gap: 56px; }
+      .ss-facts, .ss-next { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="container">
+
+      <section class="ss-hero">
+        <div>
+          <p class="ss-over">Set Solid, watch faces for Garmin</p>
+          <h1>Ledger</h1>
+          <p class="ss-lead">Your whole day on one face, with the time still first. Free.</p>
+          <div class="ss-actions">
+            <!-- When approved: <a class="ss-btn" id="store" href="STORE_URL">Get it on Connect IQ</a> -->
+            <a class="ss-btn" href="https://set-solid.netlify.app/#help">Help and questions</a>
+            <a class="ss-link" href="https://set-solid.netlify.app/#feedback">Send feedback</a>
+          </div>
+          <p class="ss-status">Coming soon to the Garmin Connect IQ Store.</p>
+        </div>
+        <div>
+          <img class="ss-face" id="face" src="/assets/products/set-solid/ledger-signal.png" width="908" height="908" alt="The Ledger watch face at 10:09, with weather, steps and sunset above the time, and Body Battery, altitude, pressure, battery and a heart rate graph below." />
+          <div class="ss-picks" role="group" aria-label="Color">
+            <button type="button" data-c="signal" aria-pressed="true">Signal</button>
+            <button type="button" data-c="caribbean" aria-pressed="false">Caribbean</button>
+            <button type="button" data-c="desert" aria-pressed="false">Desert</button>
+            <button type="button" data-c="paper" aria-pressed="false">Paper</button>
+            <button type="button" data-c="night" aria-pressed="false">Night</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ss-sec">
+        <h2>Each color means one thing</h2>
+        <dl class="ss-facts">
+          <div><dt>Steps</dt><dd>The dashes above the time run from zero to your daily goal. Every ten is a quarter of the way.</dd></div>
+          <div><dt>Body Battery</dt><dd>The line below the time, empty to full.</dd></div>
+          <div><dt>Heart rate</dt><dd>Where it is now, over a graph of the last four hours.</dd></div>
+          <div><dt>Daylight</dt><dd>The ring is a 24-hour dial. The colored part is today's light, and the dot is where you are in it.</dd></div>
+          <div><dt>Touch and hold</dt><dd>Hold a figure to open your watch's own app for it, on touchscreen watches that support it.</dd></div>
+          <div><dt>Night colors</dt><dd>One dim red, from 10 PM to 6 AM or from sunset to sunrise. Off until you choose it.</dd></div>
+        </dl>
+      </section>
+
+      <section class="ss-sec">
+        <h2>Next in the set</h2>
+        <div class="ss-next">
+          <figure><img loading="lazy" src="/assets/products/set-solid/quiet-signal.png" width="908" height="908" alt="The Quiet watch face, with very large time and a single line for daylight" /><figcaption><h3>Quiet</h3><p>Very large type, and one line for the daylight you have left.</p></figcaption></figure>
+          <figure><img loading="lazy" src="/assets/products/set-solid/stack.png" width="908" height="908" alt="The Stack watch face, with hours set over minutes" /><figcaption><h3>Stack</h3><p>Hours over minutes, as large as the watch allows.</p></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="ss-sec">
+        <h2>Watches and privacy</h2>
+        <p class="ss-text">Ledger runs on 81 round Garmin models, including fenix 6 through 9, epix 2, Enduro, most Forerunners from the 245 up, Venu 1 to 4, vivoactive 4 to 6 and MARQ. Watches without a barometer show calories and humidity in place of altitude and pressure.</p>
+        <p class="ss-text">Your heart rate, location and other readings stay on the watch. The face has no internet permission and sends nothing anywhere.</p>
+        <p class="ss-text">Questions go to <a href="mailto:setsolid@deliberateux.com">setsolid@deliberateux.com</a>. Not affiliated with Garmin.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+  <script>
+    document.querySelectorAll('.ss-picks button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.ss-picks button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        document.getElementById('face').src = '/assets/products/set-solid/ledger-' + b.dataset.c + '.png';
+      });
+    });
+  </script>
+</body>
+</html>
