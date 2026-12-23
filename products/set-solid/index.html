@@ -53,7 +53,8 @@
     .ss-text a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
     @media (min-width: 800px) {
       .ss-hero { grid-template-columns: 1fr 440px; gap: 56px; }
-      .ss-facts, .ss-next { grid-template-columns: 1fr 1fr; }
+      .ss-facts { grid-template-columns: 1fr 1fr; }
+      .ss-next { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
@@ -100,6 +101,7 @@
       <section class="ss-sec">
         <h2>Next in the set</h2>
         <div class="ss-next">
+          <figure><img loading="lazy" src="/assets/products/set-solid/sorts.png" width="908" height="908" alt="The Sorts watch face, with symbols, small rings and a heart rate chart in place of words" /><figcaption><h3>Sorts</h3><p>No words. Symbols, numbers and small charts, with room to breathe.</p></figcaption></figure>
           <figure><img loading="lazy" src="/assets/products/set-solid/quiet-signal.png" width="908" height="908" alt="The Quiet watch face, with very large time and a single line for daylight" /><figcaption><h3>Quiet</h3><p>Very large type, and one line for the daylight you have left.</p></figcaption></figure>
           <figure><img loading="lazy" src="/assets/products/set-solid/stack.png" width="908" height="908" alt="The Stack watch face, with hours set over minutes" /><figcaption><h3>Stack</h3><p>Hours over minutes, as large as the watch allows.</p></figcaption></figure>
         </div>
