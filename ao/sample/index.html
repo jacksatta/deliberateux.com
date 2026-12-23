@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9MSXWF3TX3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9MSXWF3TX3');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AO Sample Cycle — Week 1 at Bright Signal</title>
+  <meta name="description" content="A real output sample from an AO Pro team. See exactly what your agents produce in a typical week — handoffs, a decision card, and what shipped." />
+  <link rel="canonical" href="https://deliberateux.com/ao/sample/" />
+  <link rel="icon" href="/assets/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://deliberateux.com/ao/sample/" />
+  <meta property="og:title" content="AO Sample Cycle — Week 1 at Bright Signal" />
+  <meta property="og:description" content="A real output sample from an AO Pro team. Handoffs, decisions, and shipped work — exactly what you get every week." />
+  <meta property="og:image" content="https://deliberateux.com/ao/og.svg" />
+  <meta property="og:site_name" content="Deliberate UX" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../ao-theme.css">
+  <script src="../ao-user.js"></script>
+  <script src="../ao-nav.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      background-image:
+        radial-gradient(900px 640px at 50% 0%, rgba(var(--amber), 0.07), transparent 55%),
+        linear-gradient(180deg, var(--bg2), var(--bg));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sample-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 28px 96px;
+    }
+
+    /* Hero */
+    .sample-hero {
+      text-align: center;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 40px;
+    }
+    .sample-eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgb(var(--amber));
+      background: rgba(var(--amber), 0.1);
+      border: 1px solid rgba(var(--amber), 0.2);
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 20px;
+    }
+    .sample-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    .sample-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .sample-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    .sample-card h2 {
+      font-size: 0.8rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+      margin: 0 0 18px;
+      font-weight: 500;
+    }
+
+    /* Agent table */
+    .sample-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .sample-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--faint);
+      padding: 0 0 10px;
+      border-bottom: 1px solid var(--hairline);
+      font-weight: 500;
+    }
+    .sample-table td {
+      padding: 11px 0;
+      vertical-align: top;
+      border-bottom: 1px solid var(--hairline);
+      line-height: 1.5;
+    }
+    .sample-table td:first-child {
+      font-weight: 600;
+      white-space: nowrap;
+      padding-right: 20px;
+      color: rgb(var(--amber));
+      width: 160px;
+    }
+    .sample-table tr:last-child td { border-bottom: none; }
+
+    .sample-callout {
+      margin: 18px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-left: 2px solid rgba(var(--amber), 0.4);
+      padding-left: 14px;
+    }
+    .sample-callout strong { color: var(--text); }
+
+    /* Handoff excerpt */
+    .sample-label {
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgb(var(--amber));
+      margin-bottom: 4px;
+    }
+    .sample-quote {
+      margin: 0;
+      padding: 20px 22px;
+      background: var(--panel2);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .sample-quote p { margin: 0 0 10px; }
+    .sample-quote p:last-child { margin-bottom: 0; }
+    .sample-quote .quote-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* Decision card */
+    .sample-decision {
+      background: var(--panel2);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .sample-decision p { margin: 0 0 10px; }
+    .sample-decision p:last-child { margin-bottom: 0; }
+    .sample-decision .decision-q {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .sample-decision ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .sample-decision ul li { margin-bottom: 4px; }
+    .sample-decision .decision-context {
+      font-size: 0.84rem;
+      color: var(--faint);
+      border-top: 1px solid var(--hairline);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .sample-decision .decision-chosen {
+      font-size: 0.88rem;
+      color: rgb(var(--green));
+      font-weight: 500;
+    }
+
+    /* Shipped list */
+    .sample-shipped {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.92rem;
+    }
+    .sample-shipped li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--hairline);
+      line-height: 1.5;
+    }
+    .sample-shipped li:last-child { border-bottom: none; }
+    .sample-shipped .check {
+      color: rgb(var(--green));
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Metrics */
+    .sample-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .metric-val {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1;
+    }
+    .metric-val.accent { color: rgb(var(--amber)); }
+    .metric-label {
+      font-size: 0.75rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--faint);
+    }
+
+    /* Transparency section */
+    .sample-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* CTA */
+    .sample-cta {
+      text-align: center;
+      padding-top: 40px;
+    }
+    .sample-cta p {
+      font-size: 0.88rem;
+      color: var(--faint);
+      margin: 16px 0 0;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgb(var(--amber));
+      color: var(--bg);
+      border: none;
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    @media (max-width: 540px) {
+      .sample-wrap { padding: 40px 20px 72px; }
+      .sample-card { padding: 22px 20px; }
+      .sample-table td:first-child { width: 110px; }
+      .sample-metrics { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<main id="main-content" class="sample-wrap">
+
+  <!-- Hero -->
+  <div class="sample-hero">
+    <div class="sample-eyebrow">Sample output · Pro tier</div>
+    <h1>Week 1 at Bright Signal</h1>
+    <p class="sample-intro">This is a real output sample from an early-access AO team. Company and project details have been adjusted for privacy. The agent structure, handoff format, and decision card shown here represent exactly what AO produces in a typical Pro cycle.</p>
+  </div>
+
+  <!-- Agent work summary -->
+  <section class="sample-card" aria-labelledby="sec-work">
+    <h2 id="sec-work">What your agents did this week</h2>
+    <table class="sample-table">
+      <thead>
+        <tr>
+          <th>Agent</th>
+          <th>Work completed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Marketing Lead</td>
+          <td>Competitive scan of 3 direct alternatives; found 2 positioning gaps (pricing page + onboarding flow)</td>
+        </tr>
+        <tr>
+          <td>Dev Lead</td>
+          <td>Added annual pricing callout to landing page; shipped tour page Step 1</td>
+        </tr>
+        <tr>
+          <td>UX Research</td>
+          <td>Heuristic audit of onboarding flow; 1 P2 issue filed (button label ambiguous)</td>
+        </tr>
+        <tr>
+          <td>Exec Assistant</td>
+          <td>Synthesized all agent outputs; built 1 decision card</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="sample-callout"><strong>Your involvement this week: 1 decision.</strong> Estimated time: 3 minutes.</p>
+  </section>
+
+  <!-- A real handoff -->
+  <section class="sample-card" aria-labelledby="sec-handoff">
+    <div class="sample-label">Marketing Lead · Wednesday</div>
+    <h2 id="sec-handoff">A real handoff</h2>
+    <blockquote class="sample-quote">
+      <span class="quote-label">Finding</span>
+      <p>All 3 direct competitors hide their annual discount until checkout -- users don't see the savings until they've already committed to a tier. Bright Signal's annual plan is priced 20% below monthly. We should surface this on the pricing page itself, not at checkout.</p>
+      <p><strong>Why it matters:</strong> Conversion research shows visible annual pricing increases upgrade rates from free tiers by 15--30%.</p>
+      <p><strong>Recommendation:</strong> Add "Save 20% with annual billing" to each pricing tier card header.</p>
+      <p><strong>For:</strong> Dev Lead -- ship before end of week. &nbsp;<strong>Severity:</strong> P2 (conversion-stage impact)</p>
+    </blockquote>
+  </section>
+
+  <!-- Decision card -->
+  <section class="sample-card" aria-labelledby="sec-decision">
+    <div class="sample-label">What you saw</div>
+    <h2 id="sec-decision">The decision card</h2>
+    <div class="sample-decision">
+      <p class="decision-q">Should we surface the annual discount on the pricing page?</p>
+      <ul>
+        <li><strong>A.</strong> Add "Save 20% annually" badge to tier headers (Dev: ~30 min)</li>
+        <li><strong>B.</strong> Keep current layout</li>
+        <li><strong>C.</strong> Defer to after launch</li>
+      </ul>
+      <p class="decision-context">Marketing found all competitors hide this until checkout. Dev confirms ~30 min of work. No design changes required.</p>
+      <p class="decision-chosen">You chose A. Dev shipped it Thursday morning.</p>
+    </div>
+  </section>
+
+  <!-- What shipped -->
+  <section class="sample-card" aria-labelledby="sec-shipped">
+    <h2 id="sec-shipped">What shipped this week</h2>
+    <ul class="sample-shipped">
+      <li><span class="check" aria-hidden="true">&#10003;</span> Annual pricing badge live on pricing page</li>
+      <li><span class="check" aria-hidden="true">&#10003;</span> Tour page: first step complete (copy by Marketing, dev by Dev Lead)</li>
+      <li><span class="check" aria-hidden="true">&#10003;</span> Onboarding button label improvement filed for W2</li>
+    </ul>
+  </section>
+
+  <!-- The numbers -->
+  <section class="sample-card" aria-labelledby="sec-numbers">
+    <h2 id="sec-numbers">The numbers</h2>
+    <div class="sample-metrics">
+      <div class="metric">
+        <div class="metric-val">4</div>
+        <div class="metric-label">Agent runs</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">7</div>
+        <div class="metric-label">Handoffs written</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">1</div>
+        <div class="metric-label">Decisions for you</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val accent">~3 min</div>
+        <div class="metric-label">Your time invested</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparency -->
+  <section class="sample-card" aria-labelledby="sec-transparency">
+    <h2 id="sec-transparency">What you have that your competitors don't</h2>
+    <p>Every agent run produces a readable plain-text handoff file. You can see exactly what was done, why, and what's next -- no black box, no "trust the AI." The same transparency that makes AO auditable for your board makes it understandable for you.</p>
+  </section>
+
+  <!-- CTA -->
+  <div class="sample-cta">
+    <a href="https://deliberateux.com/ao/" class="btn-primary">Get started with AO &rarr;</a>
+    <p>No credits. Flat subscription. Cancel anytime.</p>
+  </div>
+
+</main>
+
+</body>
+</html>
