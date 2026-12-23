@@ -46,9 +46,10 @@
     .ss-facts dd { margin: 0; color: var(--muted); line-height: 1.55; max-width: 48ch; }
     .ss-next { display: grid; gap: 48px; }
     .ss-next figure { margin: 0; }
-    .ss-next img { display: block; width: 100%; max-width: 280px; height: auto; border-radius: 50%; }
+    .ss-next img { display: block; width: 100%; max-width: 200px; height: auto; border-radius: 50%; }
     .ss-next h3 { font-size: 1.2rem; font-weight: 600; margin: 24px 0 4px; }
     .ss-next p, .ss-text { color: var(--muted); line-height: 1.55; margin: 0; max-width: 56ch; }
+    .ss-note { margin: -16px 0 40px; }
     .ss-text + .ss-text { margin-top: 14px; }
     .ss-text a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
     @media (min-width: 800px) {
@@ -64,15 +65,15 @@
 
       <section class="ss-hero">
         <div>
-          <p class="ss-over">Set Solid, watch faces for Garmin</p>
+          <p class="ss-over">Set Solid, a watch face for Garmin</p>
           <h1>Galley</h1>
-          <p class="ss-lead">Your whole day on one face, with the time still first. Free.</p>
+          <p class="ss-lead">Your whole day on one face, with the time still first.</p>
           <div class="ss-actions">
             <!-- When approved: <a class="ss-btn" id="store" href="https://apps.garmin.com/apps/6bc95f18-0f14-466f-8349-9123ae382762">Get it on Connect IQ</a> -->
             <a class="ss-btn" href="https://set-solid.netlify.app/guide/">How to use it</a>
             <a class="ss-link" href="https://set-solid.netlify.app/#help">Help and feedback</a>
           </div>
-          <p class="ss-status">Coming soon to <a href="https://apps.garmin.com/developer/9e5b9531-7e3d-485b-bacb-2576acdc1a49/apps" target="_blank" rel="noopener">our page in the Garmin Connect IQ Store</a>.</p>
+          <p class="ss-status">A free download, coming soon to <a href="https://apps.garmin.com/developer/9e5b9531-7e3d-485b-bacb-2576acdc1a49/apps" target="_blank" rel="noopener">our page in the Garmin Connect IQ Store</a>.</p>
         </div>
         <div>
           <img class="ss-face" id="face" src="/assets/products/set-solid/galley-signal.png" width="908" height="908" alt="The Galley watch face at 10:09, with weather, steps and sunset above the time, and Body Battery, altitude, pressure, battery and a heart rate graph below." />
@@ -99,7 +100,8 @@
       </section>
 
       <section class="ss-sec">
-        <h2>Next in the set</h2>
+        <h2>Not out yet</h2>
+        <p class="ss-text ss-note">These three are still being made. For now, Galley is the one you can get.</p>
         <div class="ss-next">
           <figure><img loading="lazy" src="/assets/products/set-solid/sorts.png" width="908" height="908" alt="The Sorts watch face, with symbols, small rings and a heart rate chart in place of words" /><figcaption><h3>Sorts</h3><p>No words. Symbols, numbers and small charts, with room to breathe.</p></figcaption></figure>
           <figure><img loading="lazy" src="/assets/products/set-solid/quiet-signal.png" width="908" height="908" alt="The Quiet watch face, with very large time and a single line for daylight" /><figcaption><h3>Quiet</h3><p>Very large type, and one line for the daylight you have left.</p></figcaption></figure>
