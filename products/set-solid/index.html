@@ -12,12 +12,12 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Set Solid: Ledger, a free Garmin watch face | Deliberate UX</title>
-  <meta name="description" content="Ledger puts steps, heart rate, weather, daylight and battery on one Garmin watch face, with the time still first. Free, for most round Garmin watches." />
+  <title>Set Solid: Galley, a free Garmin watch face | Deliberate UX</title>
+  <meta name="description" content="Galley puts steps, heart rate, weather, daylight and battery on one Garmin watch face, with the time still first. Free, for most round Garmin watches." />
   <link rel="canonical" href="https://deliberateux.com/products/set-solid/" />
-  <meta property="og:title" content="Set Solid: Ledger" />
+  <meta property="og:title" content="Set Solid: Galley" />
   <meta property="og:description" content="A free Garmin watch face. Your whole day on one face." />
-  <meta property="og:image" content="https://deliberateux.com/assets/products/set-solid/og.png" />
+  <meta property="og:image" content="https://deliberateux.com/assets/products/set-solid/og.png?v=2" />
   <meta property="og:url" content="https://deliberateux.com/products/set-solid/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/assets/favicon.svg" />
@@ -63,7 +63,7 @@
       <section class="ss-hero">
         <div>
           <p class="ss-over">Set Solid, watch faces for Garmin</p>
-          <h1>Ledger</h1>
+          <h1>Galley</h1>
           <p class="ss-lead">Your whole day on one face, with the time still first. Free.</p>
           <div class="ss-actions">
             <!-- When approved: <a class="ss-btn" id="store" href="STORE_URL">Get it on Connect IQ</a> -->
@@ -73,7 +73,7 @@
           <p class="ss-status">Coming soon to the Garmin Connect IQ Store.</p>
         </div>
         <div>
-          <img class="ss-face" id="face" src="/assets/products/set-solid/ledger-signal.png" width="908" height="908" alt="The Ledger watch face at 10:09, with weather, steps and sunset above the time, and Body Battery, altitude, pressure, battery and a heart rate graph below." />
+          <img class="ss-face" id="face" src="/assets/products/set-solid/galley-signal.png" width="908" height="908" alt="The Galley watch face at 10:09, with weather, steps and sunset above the time, and Body Battery, altitude, pressure, battery and a heart rate graph below." />
           <div class="ss-picks" role="group" aria-label="Color">
             <button type="button" data-c="signal" aria-pressed="true">Signal</button>
             <button type="button" data-c="caribbean" aria-pressed="false">Caribbean</button>
@@ -92,7 +92,7 @@
           <div><dt>Heart rate</dt><dd>Where it is now, over a graph of the last four hours.</dd></div>
           <div><dt>Daylight</dt><dd>The ring is a 24-hour dial. The colored part is today's light, and the dot is where you are in it.</dd></div>
           <div><dt>Touch and hold</dt><dd>Hold a figure to open your watch's own app for it, on touchscreen watches that support it.</dd></div>
-          <div><dt>Night colors</dt><dd>One dim red, from 10 PM to 6 AM or from sunset to sunrise. Off until you choose it.</dd></div>
+          <div><dt>Night view</dt><dd>A much larger time in dim red, with the date, next sun and heart rate. From 10 PM to 6 AM or sunset to sunrise, off until you choose it.</dd></div>
         </dl>
       </section>
 
@@ -106,7 +106,7 @@
 
       <section class="ss-sec">
         <h2>Watches and privacy</h2>
-        <p class="ss-text">Ledger runs on 81 round Garmin models, including fenix 6 through 9, epix 2, Enduro, most Forerunners from the 245 up, Venu 1 to 4, vivoactive 4 to 6 and MARQ. Watches without a barometer show calories and humidity in place of altitude and pressure.</p>
+        <p class="ss-text">Galley runs on 81 round Garmin models, including fenix 6 through 9, epix 2, Enduro, most Forerunners from the 245 up, Venu 1 to 4, vivoactive 4 to 6 and MARQ. Watches without a barometer show calories and humidity in place of altitude and pressure.</p>
         <p class="ss-text">Your heart rate, location and other readings stay on the watch. The face has no internet permission and sends nothing anywhere.</p>
         <p class="ss-text">Questions go to <a href="mailto:setsolid@deliberateux.com">setsolid@deliberateux.com</a>. Not affiliated with Garmin.</p>
       </section>
@@ -119,7 +119,7 @@
     document.querySelectorAll('.ss-picks button').forEach(function (b) {
       b.addEventListener('click', function () {
         document.querySelectorAll('.ss-picks button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-        document.getElementById('face').src = '/assets/products/set-solid/ledger-' + b.dataset.c + '.png';
+        document.getElementById('face').src = '/assets/products/set-solid/galley-' + b.dataset.c + '.png';
       });
     });
   </script>
