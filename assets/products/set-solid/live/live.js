@@ -11,6 +11,7 @@ var P = [];
 var ramp = null;    
 var night = false;  
 var big = false;    
+var hot = [];       
 var fTime = null;
 var fVal = null;
 var fLbl = null;
@@ -46,11 +47,6 @@ r = ((r + grey) * 0.22).toNumber();
 g = ((g + grey) * 0.22).toNumber();
 b = ((b + grey) * 0.22).toNumber();
 return (r << 16) | (g << 8) | b;
-}
-function arc(dc, c, r, t0, t1, color) {
-if (t1 - t0 < 2) { return; }
-dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-dc.drawArc(c, c, r, Graphics.ARC_CLOCKWISE, deg(t0), deg(t1));
 }
 function roleColor(role) {
 return role == 0 ? P[0] : P[3 + role];
@@ -98,39 +94,51 @@ return d.battery < 20;
 function powerColor(d) {
 return low(d) ? 0xFF4A17 : P[6];
 }
-function deg(t) {
-var a = 270.0 - t / 4.0;
+function deg12(t) {
+var a = 90.0 - t / 2.0;
 while (a < 0) { a += 360.0; }
 while (a >= 360) { a -= 360.0; }
 return a;
 }
-function dayRing(dc, d) {
+function light(dc, c, r, rise, sunset, from, to, spent) {
+var step = (sunset - rise) / 36.0;
+for (var i = 0; i < 36; i++) {
+var t0 = rise + step * i;
+var t1 = t0 + step + (i < 35 ? 1.5 : 0);
+if (t0 < from) { t0 = from; }
+if (t1 > to) { t1 = to; }
+if (t1 - t0 < 1.5) { continue; }
+var ink = ramp == null ? P[4] : tone((i + 0.5) / 36.0);
+dc.setColor(spent ? fade(ink) : ink, Graphics.COLOR_TRANSPARENT);
+dc.drawArc(c, c, r, Graphics.ARC_CLOCKWISE, deg12(t0), deg12(t1));
+}
+}
+function clockRing(dc, d) {
 var c = px(227);
 var r = px(217);
 dc.setPenWidth(pen(2));
 dc.setColor(P[3], Graphics.COLOR_TRANSPARENT);
 dc.drawCircle(c, c, r);
 if (d.rise != null && d.sunset != null) {
+var set = d.sunset <= d.rise ? d.sunset + 1440 : d.sunset;
 dc.setPenWidth(pen(5));
-var split = d.now < d.rise ? d.rise : (d.now > d.sunset ? d.sunset : d.now);
-if (ramp == null) {
-arc(dc, c, r, d.rise, split, fade(P[4]));
-arc(dc, c, r, split, d.sunset, P[4]);
-} else {
-var step = (d.sunset - d.rise) / 36.0;
-for (var i = 0; i < 36; i++) {
-var t0 = d.rise + step * i;
-var t1 = t0 + step + (i < 35 ? 2 : 0);    
-var ink = tone((i + 0.5) / 36.0);
-if (t0 < split) { arc(dc, c, r, t0, t1 < split ? t1 : split, fade(ink)); }
-if (t1 > split) { arc(dc, c, r, t0 > split ? t0 : split, t1, ink); }
+for (var k = -1; k < 2; k++) {
+light(dc, c, r, d.rise + 1440 * k, set + 1440 * k, d.now - 720, d.now, true);
+}
+for (var m = -1; m < 2; m++) {
+light(dc, c, r, d.rise + 1440 * m, set + 1440 * m, d.now, d.now + 720, false);
 }
 }
+dc.setColor(0x000000, Graphics.COLOR_TRANSPARENT);
+dc.setPenWidth(pen(3));
+for (var h = 0; h < 12; h++) {
+var q = h * 0.5235988;
+dc.drawLine(px(227 + 212 * Math.cos(q)), px(227 + 212 * Math.sin(q)),
+px(227 + 222 * Math.cos(q)), px(227 + 222 * Math.sin(q)));
 }
-var a = RAD(deg(d.now));
+var a = RAD(deg12(d.now));
 var x = c + r * Math.cos(a);
 var y = c - r * Math.sin(a);
-dc.setColor(0x000000, Graphics.COLOR_TRANSPARENT);
 dc.fillCircle(x, y, px(12));
 var c1 = P[0];
 if (d.rise != null && d.sunset != null) {
@@ -254,9 +262,9 @@ dc.fillCircle(px(x0 + w), px(y + h * (1 - a[n - 1])), px(3));
 }
 function strides(dc, y, pct) {
 for (var i = 0; i < 40; i++) {
-var x = 34.6 + i * 9.3 + (i / 10).toNumber() * 5.5;
+var x = 47.4 + i * 8.75 + (i / 10).toNumber() * 4.2;    
 var on = pct != null && pct * 40 >= i + 0.5;
-rule(dc, x, x + 5.5, y, on ? 5 : 3, on ? P[5] : P[3]);
+rule(dc, x, x + 5.2, y, on ? 5 : 3, on ? P[5] : P[3]);
 }
 }
 function energy(dc, y, pct) {
@@ -286,13 +294,15 @@ var grey = blue ? 0x9DB0C0 : P[1];
 var cool = blue ? 0xA6CDEE : P[0];
 mood(d);
 if (sea) { P[4] = DUSK; }                         
-dayRing(dc, d);
+clockRing(dc, d);
 var date = d.dow + " " + d.day;
 w = dc.getTextWidthInPixels(date, fLbl) / S;
 var n = d.icons.length * 24;
-txt(dc, 227 - n / 2.0, 38, fLbl, P[0], date, mid);
-icons(dc, d, 227 + (w - n) / 2.0 + 16, 45);
-txt(dc, 129, 73, fLbl, P[2], d.hilo == null ? "TEMP" : d.hilo, mid);
+txt(dc, 227 - n / 2.0, 41, fLbl, P[0], date, mid);
+icons(dc, d, 227 + (w - n) / 2.0 + 16, 48);
+var range = d.hilo == null ? "TEMP" : d.hilo;
+w = dc.getTextWidthInPixels(range, fLbl) / S;
+txt(dc, w > 64 ? 97 + w / 2.0 : 129, 73, fLbl, P[2], range, mid);    
 var temp = d.temp == null ? "--" : d.temp;
 var wet = (d.sky == 4 && tinted()) ? 0x4DA6EA : cool;
 if (d.sky >= 0) {
@@ -332,8 +342,156 @@ dc.fillRectangle(px(108 + i * 6), px(390) - hh, px(4), hh);
 }
 }
 w = dc.getTextWidthInPixels(d.heart, fVal) / S + 30;
-heart(dc, 227 - w / 2.0 + 11, 411, P[7]);
-txt(dc, 227 - w / 2.0 + 30, 400, fVal, P[0], d.heart, left);
+heart(dc, 227 - w / 2.0 + 11, 409, P[7]);
+txt(dc, 227 - w / 2.0 + 30, 398, fVal, P[0], d.heart, left);
+}
+function gauge(dc, x, y, r, pct, color) {
+dc.setPenWidth(pen(5));
+dc.setColor(P[3], Graphics.COLOR_TRANSPARENT);
+dc.drawCircle(px(x), px(y), px(r));
+dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+if (pct != null && pct >= 1.0) {
+dc.drawCircle(px(x), px(y), px(r));
+} else if (pct != null && pct > 0.01) {
+var end = 90.0 - 360.0 * pct;
+dc.drawArc(px(x), px(y), px(r), Graphics.ARC_CLOCKWISE, 90, end < 0 ? end + 360 : end);
+}
+dc.setPenWidth(1);
+}
+function feet(dc, x, y, color) {
+dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+for (var i = -1; i < 2; i += 2) {
+var fx = x + i * 7;
+var fy = y - i * 5;
+dc.fillCircle(px(fx), px(fy - 5), px(5));
+dc.fillPolygon([[px(fx - 5), px(fy - 5)], [px(fx + 5), px(fy - 5)], [px(fx + 3), px(fy + 3)], [px(fx - 3), px(fy + 3)]]);
+dc.fillCircle(px(fx), px(fy + 8), px(3.4));
+}
+}
+function horizon(dc, x, y, up) {
+dc.setColor(P[4], Graphics.COLOR_TRANSPARENT);
+dc.fillCircle(px(x), px(y + 7), px(8));
+dc.setPenWidth(pen(2.4));
+for (var i = -1; i < 2; i += 2) {
+dc.drawLine(px(x + i * 10), px(y + 1), px(x + i * 13), px(y - 2));
+}
+dc.drawLine(px(x), px(y - 13), px(x), px(y - 4));
+var tip = up ? y - 13 : y - 4;
+var tail = up ? y - 9 : y - 8;
+dc.drawLine(px(x - 4), px(tail), px(x), px(tip));
+dc.drawLine(px(x + 4), px(tail), px(x), px(tip));
+dc.setPenWidth(1);
+dc.setColor(0x000000, Graphics.COLOR_TRANSPARENT);
+dc.fillRectangle(px(x - 10), px(y + 7), px(20), px(10));
+rule(dc, x - 15, x + 15, y + 9, 2.4, P[4]);
+}
+function drawSorts(dc, d) {}
+function filled(spots, from, to) {
+var out = [];
+for (var i = from; i < to && i < spots.length; i++) {
+if (spots[i] != null) { out.push(spots[i]); }
+}
+return out;
+}
+function above(dc, d, x, spot) {
+var w = dc.getTextWidthInPixels(spot[1], fVal) / S + 38;
+symbol(dc, d, spot[0], x - w / 2.0 + 14, 111);
+txt(dc, x - w / 2.0 + 38, 101, fVal, P[0], spot[1], Graphics.TEXT_JUSTIFY_LEFT);
+hot.push([x, 111, spot[0]]);
+}
+function below(dc, d, x, spot) {
+var id = spot[0];
+var w = dc.getTextWidthInPixels(spot[1], fVal) / S;
+hot.push([x, 330, id]);
+if (id == 5 || (id == 7 && w < 62)) {
+if (id == 5) { bars(dc, x - (x == 227 ? 44 : 33), x == 227 ? 13 : 10, d.beats); }
+else { spark(dc, x, 296, 66, 36, d.climb, P[1]); }
+w += 29;
+x = lean(x, w);
+symbol(dc, d, id, x - w / 2.0 + 10, 361);
+txt(dc, x - w / 2.0 + 29, 350, fVal, P[0], spot[1], Graphics.TEXT_JUSTIFY_LEFT);
+return;
+}
+if (id == 4 || id == 8 || id == 9 || id == 12 || id == 13 || id == 14) {
+gauge(dc, x, 310, 28, spot[2], tint(d, id));
+}
+symbol(dc, d, id, x, 310);
+txt(dc, lean(x, w), 350, fVal, P[0], spot[1], Graphics.TEXT_JUSTIFY_CENTER);
+}
+function lean(x, w) {
+if (x - w / 2.0 < 90) { return 90 + w / 2.0; }
+return x + w / 2.0 > 368 ? 368 - w / 2.0 : x;
+}
+function bars(dc, x, n, beats) {
+dc.setColor(P[7], Graphics.COLOR_TRANSPARENT);
+if (beats.length < 40) { return; }
+for (var b = 0; b < n; b++) {
+var sum = 0.0;
+var got = 0;
+for (var j = 0; j < 3; j++) {
+var v = beats[40 - n * 3 + b * 3 + j];
+if (v != null) { sum += v; got += 1; }
+}
+if (got > 0) {
+var h = px(3 + 47 * sum / got);
+dc.fillRectangle(px(x + b * 7), px(338) - h, px(4), h);
+}
+}
+}
+function tint(d, id) {
+if (id < 4 || id == 9) { return P[4]; }
+if (id == 4 || id == 11 || id == 12 || id == 13) { return P[5]; }
+if (id == 5 || id == 10) { return P[7]; }
+if (id == 8) { return P[8]; }
+return id == 14 ? powerColor(d) : P[1];
+}
+function symbol(dc, d, id, x, y) {
+var c = tint(d, id);
+var i = 0;
+if (id <= 3) { horizon(dc, x, y, id == 1 ? d.rising : id == 2); return; }
+if (id == 4) { feet(dc, x, y, c); return; }
+if (id == 5) { heart(dc, x, y, c); return; }
+if (id == 6 && d.sky >= 0) { sky(dc, d.sky, x, y + 2); return; }
+if (id == 8) { person(dc, x, y - 1, c); return; }
+if (id == 14) { battery(dc, d, x - 15, y - 7); return; }
+dc.setColor(c, Graphics.COLOR_TRANSPARENT);
+dc.setPenWidth(pen(2.6));
+if (id == 6) {                     
+dc.fillCircle(px(x), px(y + 7), px(5));
+dc.fillRectangle(px(x - 2), px(y - 11), px(4), px(16));
+} else if (id == 7) {              
+dc.fillPolygon([[px(x - 14), px(y + 9)], [px(x - 3), px(y - 9)], [px(x + 8), px(y + 9)]]);
+dc.fillPolygon([[px(x + 1), px(y + 9)], [px(x + 7), px(y - 2)], [px(x + 14), px(y + 9)]]);
+} else if (id == 9) {              
+var z = [-14, 0, -9, -5, -5, 5, -1, -10, 4, 10, 8, -5, 11, 0, 14, 0];
+for (i = 0; i < 14; i += 2) {
+dc.drawLine(px(x + z[i]), px(y + z[i + 1]), px(x + z[i + 2]), px(y + z[i + 3]));
+}
+} else if (id == 10) {             
+dc.fillCircle(px(x), px(y + 4), px(8));
+dc.fillPolygon([[px(x - 8), px(y + 3)], [px(x - 6), px(y - 4)], [px(x + 1), px(y - 13)], [px(x + 3), px(y - 6)], [px(x + 7), px(y - 2)], [px(x + 8), px(y + 3)]]);
+dc.setColor(0x000000, Graphics.COLOR_TRANSPARENT);
+dc.fillCircle(px(x), px(y + 7), px(3.6));
+dc.fillPolygon([[px(x - 3), px(y + 6)], [px(x), px(y)], [px(x + 3), px(y + 6)]]);
+} else if (id == 11) {             
+dc.fillCircle(px(x), px(y - 4), px(8));
+dc.fillPolygon([[px(x - 7), px(y - 1)], [px(x + 7), px(y - 1)], [px(x), px(y + 12)]]);
+dc.setColor(0x000000, Graphics.COLOR_TRANSPARENT);
+dc.fillCircle(px(x), px(y - 4), px(3));
+} else if (id == 12) {             
+for (i = 0; i < 3; i++) {
+rule(dc, x - 12 + i * 8, x - 3 + i * 8, y + 9 - i * 8, 2.8, c);
+dc.fillRectangle(px(x - 5 + i * 8), px(y + 1 - i * 8), pen(2.8), px(9));
+}
+} else if (id == 13) {             
+dc.drawCircle(px(x), px(y + 2), px(9));
+dc.drawLine(px(x), px(y + 2), px(x + 4), px(y - 3));
+dc.fillRectangle(px(x - 4), px(y - 12), px(8), pen(3));
+} else {                           
+dc.fillRectangle(px(x - 12), px(y - 9), px(24), px(15));
+dc.fillPolygon([[px(x - 7), px(y + 5)], [px(x + 1), px(y + 5)], [px(x - 7), px(y + 12)]]);
+}
+dc.setPenWidth(1);
 }
 function drawNight(dc, d) {
 var mid = Graphics.TEXT_JUSTIFY_CENTER;
@@ -656,9 +814,9 @@ dc.fillCircle(px(x0 + w), px(y + h * (1 - a[n - 1])), px(3));
 }
 function strides(dc, y, pct) {
 for (var i = 0; i < 40; i++) {
-var x = 34.6 + i * 9.3 + (i / 10).toNumber() * 5.5;
+var x = 47.4 + i * 8.75 + (i / 10).toNumber() * 4.2;    
 var on = pct != null && pct * 40 >= i + 0.5;
-rule(dc, x, x + 5.5, y, on ? 5 : 3, on ? P[5] : P[3]);
+rule(dc, x, x + 5.2, y, on ? 5 : 3, on ? P[5] : P[3]);
 }
 }
 function energy(dc, y, pct) {
