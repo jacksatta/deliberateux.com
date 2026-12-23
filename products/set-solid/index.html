@@ -32,10 +32,18 @@
     .ss-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; font-weight: 600; background: var(--text); color: var(--bg); }
     .ss-btn:hover { opacity: 0.88; color: var(--bg); }
     .ss-link { color: var(--text); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
-    .ss-status { color: var(--muted); font-size: 0.95rem; margin: 20px 0 0; }
+    .ss-status { text-wrap: pretty; color: var(--muted); font-size: 0.95rem; margin: 20px 0 0; }
     .ss-status a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-    .ss-face { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border-radius: 50%; }
-    .ss-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 24px 0 0; }
+    .ss-live { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .ss-live img, .ss-live canvas { display: block; width: 100%; height: 100%; max-width: none; border-radius: 50%; }
+    .ss-live canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s ease; }
+    .ss-live.is-live canvas { opacity: 1; }
+    .ss-big { max-width: 440px; margin: 0 auto; }
+    .ss-hint { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin: 20px 0 0; }
+    .ss-hero .ss-hint { text-align: center; }
+    .ss-tap { display: none; }
+    @media (hover: none), (prefers-reduced-motion: reduce) { .ss-tap { display: inline; } .ss-hover { display: none; } }
+    .ss-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 0; }
     .ss-picks button { font: inherit; font-size: 0.95rem; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; }
     .ss-picks button[aria-pressed="true"] { color: var(--text); border-color: var(--muted); }
     .ss-hero :focus-visible, .ss-sec :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
@@ -46,8 +54,9 @@
     .ss-facts dd { margin: 0; color: var(--muted); line-height: 1.55; max-width: 48ch; }
     .ss-next { display: grid; gap: 48px; }
     .ss-next figure { margin: 0; }
-    .ss-next img { display: block; width: 100%; max-width: 200px; height: auto; border-radius: 50%; }
+    .ss-next .ss-live { max-width: 200px; }
     .ss-next h3 { font-size: 1.2rem; font-weight: 600; margin: 24px 0 4px; }
+    .ss-next .ss-hint { margin: 8px 0 0; }
     .ss-next p, .ss-text { color: var(--muted); line-height: 1.55; margin: 0; max-width: 56ch; }
     .ss-note { margin: -16px 0 40px; }
     .ss-text + .ss-text { margin-top: 14px; }
@@ -76,7 +85,8 @@
           <p class="ss-status">A free download, coming to the Garmin Connect IQ Store as soon as Garmin approves it.</p>
         </div>
         <div>
-          <img class="ss-face" id="face" src="/assets/products/set-solid/galley-signal.png" width="908" height="908" alt="The Galley watch face at 10:09, with weather, steps and sunset above the time, and Body Battery, altitude, pressure, battery and a heart rate graph below." />
+          <button type="button" class="ss-live ss-big" data-face="galley" aria-pressed="false" aria-label="Play a day on the Galley watch face"><img id="face" src="/assets/products/set-solid/galley-signal.png?v=2" width="908" height="908" alt="The Galley watch face at 10:09, with weather, steps and sunset above the time, and Body Battery, altitude, pressure, battery and a heart rate graph below." /><canvas data-size="908" aria-hidden="true"></canvas></button>
+          <p class="ss-hint"><span class="ss-hover">Hover</span><span class="ss-tap">Tap</span> to fast-forward a day, with night view on</p>
           <div class="ss-picks" role="group" aria-label="Color">
             <button type="button" data-c="signal" aria-pressed="true">Signal</button>
             <button type="button" data-c="caribbean" aria-pressed="false">Caribbean</button>
@@ -103,9 +113,9 @@
         <h2>Not out yet</h2>
         <p class="ss-text ss-note">These three are still being made. For now, Galley is the one you can get.</p>
         <div class="ss-next">
-          <figure><img loading="lazy" src="/assets/products/set-solid/sorts.png" width="908" height="908" alt="The Sorts watch face, with symbols, small rings and a heart rate chart in place of words" /><figcaption><h3>Sorts</h3><p>No words. Symbols, numbers and small charts, with room to breathe.</p></figcaption></figure>
-          <figure><img loading="lazy" src="/assets/products/set-solid/quiet-signal.png" width="908" height="908" alt="The Quiet watch face, with very large time and a single line for daylight" /><figcaption><h3>Quiet</h3><p>Very large type, and one line for the daylight you have left.</p></figcaption></figure>
-          <figure><img loading="lazy" src="/assets/products/set-solid/stack.png" width="908" height="908" alt="The Stack watch face, with hours set over minutes" /><figcaption><h3>Stack</h3><p>Hours over minutes, as large as the watch allows.</p></figcaption></figure>
+          <figure><button type="button" class="ss-live" data-face="sorts" aria-pressed="false" aria-label="Swap the data on the Sorts watch face"><img loading="lazy" src="/assets/products/set-solid/sorts.png?v=2" width="454" height="454" alt="The Sorts watch face, with symbols, small rings and a heart rate chart in place of words" /><canvas data-size="454" aria-hidden="true"></canvas></button><figcaption><h3>Sorts</h3><p>No words. Symbols, numbers and small charts, with room to breathe.</p><p class="ss-hint"><span class="ss-hover">Hover</span><span class="ss-tap">Tap</span> to swap the data</p></figcaption></figure>
+          <figure><button type="button" class="ss-live" data-face="quiet" aria-pressed="false" aria-label="Play a day on the Quiet watch face"><img loading="lazy" src="/assets/products/set-solid/quiet-signal.png?v=2" width="454" height="454" alt="The Quiet watch face, with very large time and a single line for daylight" /><canvas data-size="454" aria-hidden="true"></canvas></button><figcaption><h3>Quiet</h3><p>Very large type, and one line for the daylight you have left.</p><p class="ss-hint"><span class="ss-hover">Hover</span><span class="ss-tap">Tap</span> to run the daylight down</p></figcaption></figure>
+          <figure><button type="button" class="ss-live" data-face="stack" aria-pressed="false" aria-label="Play a day on the Stack watch face in different colors"><img loading="lazy" src="/assets/products/set-solid/stack.png?v=2" width="454" height="454" alt="The Stack watch face, with hours set over minutes" /><canvas data-size="454" aria-hidden="true"></canvas></button><figcaption><h3>Stack</h3><p>Hours over minutes, as large as the watch allows.</p><p class="ss-hint"><span class="ss-hover">Hover</span><span class="ss-tap">Tap</span> to run the day in other colors</p></figcaption></figure>
         </div>
       </section>
 
@@ -120,11 +130,13 @@
   </main>
 
   <script src="/app.js"></script>
+  <script src="/assets/products/set-solid/live/live.js?v=1"></script>
   <script>
     document.querySelectorAll('.ss-picks button').forEach(function (b) {
       b.addEventListener('click', function () {
         document.querySelectorAll('.ss-picks button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-        document.getElementById('face').src = '/assets/products/set-solid/galley-' + b.dataset.c + '.png';
+        document.getElementById('face').src = '/assets/products/set-solid/galley-' + b.dataset.c + '.png?v=2';
+        if (window.setSolid) window.setSolid.pick(b.dataset.c);
       });
     });
   </script>
