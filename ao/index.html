@@ -535,6 +535,56 @@
       line-height: 1.5;
     }
 
+    /* ── FAQ section ─────────────────────────────────────── */
+    .ao-faq {
+      padding: 60px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .ao-faq h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 32px;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .faq-item summary {
+      list-style: none;
+      padding: 20px 24px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel);
+      color: var(--text);
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: rgb(var(--amber));
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item summary:hover { background: rgba(var(--amber),0.05); }
+    .faq-answer {
+      padding: 4px 24px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      background: var(--panel);
+    }
+
     /* ── Beta banner (integrated, not tacked on) ──────────── */
     .ao-beta-banner {
       margin: 40px 0 0;
@@ -991,6 +1041,25 @@
       <div class="section-cta">
         <a href="/ao/dashboard.html?admin">View the admin dashboard <span class="arrow">&rarr;</span></a>
       </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="ao-faq ao-reveal" id="faq">
+      <h2>Common questions</h2>
+
+      <details class="faq-item">
+        <summary>Can't I just build this myself on Gemini's free tier?</summary>
+        <div class="faq-answer">
+          <p>You could — a developer did exactly that and it's worth reading. What they built is the execution layer: a bash loop, some prompts, a cron job. What took months is the protocol: shared severity classification across agents, brief acknowledgment SLAs, self-healing when tools break, structured handoffs in version control. That's what AO ships. Setup: 5 minutes, not a weekend project. And AO runs 24/7 on our infrastructure — not on your machine, not on your systemd timer.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What about Auto-Co and the "$36" figure?</summary>
+        <div class="faq-answer">
+          <p>That's the Claude API cost for one specific 22-cycle demonstration run of Auto-Co, an open-source bash script. Auto-Co has no subscription price because there's no Auto-Co SaaS. AO is $29/mo all-in, Claude included, no additional API bill.</p>
+        </div>
+      </details>
     </section>
 
     <!-- Beta banner (integrated CTA) -->
