@@ -7,6 +7,7 @@
   <meta name="description" content="Spin up your AI-powered organization in under a minute. Choose your structure, pick your focus, and AO configures the right agents for you." />
   <link rel="icon" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="ao-theme.css">
+  <script src="loop-flags.js"></script>
   <script src="ao-user.js"></script>
   <script src="ao-nav.js"></script>
   <style>
@@ -768,6 +769,71 @@
   });
 
 })();
+</script>
+
+<script>
+/* loop_ao_2026W53_onboard-aria — flag-gated ARIA patch (P1 fixes: Steps 0-2) */
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.LOOP_FLAGS && window.LOOP_FLAGS.on('loop_ao_2026W53_onboard-aria')) {
+
+    /* ── Fix 1: Step 0 choice cards → radiogroup semantics ───────────── */
+    var choiceGrid = document.getElementById('type-choices');
+    if (choiceGrid) {
+      choiceGrid.setAttribute('role', 'group');
+      var choiceCards = choiceGrid.querySelectorAll('.choice-card');
+      choiceCards.forEach(function (card) {
+        card.setAttribute('role', 'radio');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-selected', 'false');
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            choiceCards.forEach(function (c) { c.setAttribute('aria-selected', 'false'); });
+            card.setAttribute('aria-selected', 'true');
+            card.click();
+          }
+        });
+      });
+      /* Keep aria-selected in sync with click-driven selection */
+      choiceCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          choiceCards.forEach(function (c) { c.setAttribute('aria-selected', 'false'); });
+          card.setAttribute('aria-selected', 'true');
+        });
+      });
+    }
+
+    /* ── Fix 2: Step 1 tag pills → checkbox semantics ────────────────── */
+    var tagPills = document.querySelectorAll('#focus-tags .tag-pill');
+    tagPills.forEach(function (pill) {
+      pill.setAttribute('role', 'checkbox');
+      pill.setAttribute('tabindex', '0');
+      pill.setAttribute('aria-checked', 'false');
+      pill.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pill.click();
+        }
+      });
+      /* Keep aria-checked in sync with click-driven toggle */
+      pill.addEventListener('click', function () {
+        var checked = pill.classList.contains('selected');
+        pill.setAttribute('aria-checked', checked ? 'true' : 'false');
+      });
+    });
+
+    /* ── Fix 3: Step 2 autonomy slider → accessible label + live region ─ */
+    var autonomySlider = document.getElementById('autonomy-slider');
+    var autonomyLabel = document.getElementById('autonomy-label');
+    if (autonomySlider) {
+      autonomySlider.setAttribute('aria-label', 'Autonomy level');
+    }
+    if (autonomyLabel) {
+      autonomyLabel.setAttribute('aria-live', 'polite');
+    }
+
+  }
+});
 </script>
 
 <footer class="ao-footer">
