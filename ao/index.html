@@ -577,6 +577,7 @@
     }
     .faq-item[open] summary::after { transform: rotate(45deg); }
     .faq-item summary:hover { background: rgba(var(--amber),0.05); }
+    .faq-item summary:focus-visible { outline: 2px solid rgb(var(--amber)); outline-offset: 2px; }
     .faq-answer {
       padding: 4px 24px 20px;
       color: var(--muted);
@@ -850,7 +851,7 @@
     <!-- Live network graph (code-generated) -->
     <section class="ao-network-section" id="network">
       <h2>Live agent network</h2>
-      <canvas class="ao-net-canvas" id="net-canvas"></canvas>
+      <canvas class="ao-net-canvas" id="net-canvas" aria-hidden="true"></canvas>
     </section>
 
     <!-- Architecture -->

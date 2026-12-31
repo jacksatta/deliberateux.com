@@ -375,6 +375,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to form</a>
+<main id="main-content">
 <div class="onboard-shell">
 
   <!-- Header -->
@@ -554,6 +556,7 @@
   </div>
 
 </div>
+</main>
 
 <script>
 (function () {
@@ -604,6 +607,8 @@
     var steps = document.querySelectorAll('.step');
     steps.forEach(function (s) { s.classList.remove('active'); });
     document.getElementById('step-' + n).classList.add('active');
+    var stepHeading = document.getElementById('step-' + n).querySelector('h2');
+    if (stepHeading) { stepHeading.tabIndex = -1; stepHeading.focus(); }
 
     var pips = document.querySelectorAll('.progress-pip');
     pips.forEach(function (p, i) {
@@ -779,26 +784,26 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ── Fix 1: Step 0 choice cards → radiogroup semantics ───────────── */
     var choiceGrid = document.getElementById('type-choices');
     if (choiceGrid) {
-      choiceGrid.setAttribute('role', 'group');
+      choiceGrid.setAttribute('role', 'radiogroup');
       var choiceCards = choiceGrid.querySelectorAll('.choice-card');
       choiceCards.forEach(function (card) {
         card.setAttribute('role', 'radio');
         card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-selected', 'false');
+        card.setAttribute('aria-checked', 'false');
         card.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            choiceCards.forEach(function (c) { c.setAttribute('aria-selected', 'false'); });
-            card.setAttribute('aria-selected', 'true');
+            choiceCards.forEach(function (c) { c.setAttribute('aria-checked', 'false'); });
+            card.setAttribute('aria-checked', 'true');
             card.click();
           }
         });
       });
-      /* Keep aria-selected in sync with click-driven selection */
+      /* Keep aria-checked in sync with click-driven selection */
       choiceCards.forEach(function (card) {
         card.addEventListener('click', function () {
-          choiceCards.forEach(function (c) { c.setAttribute('aria-selected', 'false'); });
-          card.setAttribute('aria-selected', 'true');
+          choiceCards.forEach(function (c) { c.setAttribute('aria-checked', 'false'); });
+          card.setAttribute('aria-checked', 'true');
         });
       });
     }
