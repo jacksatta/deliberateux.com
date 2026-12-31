@@ -807,7 +807,7 @@
 </head>
 <body>
   <a class="skip-link" href="#architecture">Skip to content</a>
-  <div class="container">
+  <main id="main-content" class="container">
 
     <!-- Hero -->
     <section class="ao-hero">
@@ -827,11 +827,11 @@
           <div class="stat-label">Protocol</div>
         </div>
       </div>
-      <div class="hero-ctas">
+      <nav aria-label="Main navigation" class="hero-ctas">
         <a href="/ao/tour.html" class="btn-primary">Take the tour</a>
         <a href="/ao/onboard.html" class="btn-secondary">Get started free</a>
         <a href="/ao/pricing.html" class="btn-tertiary">See pricing &rarr;</a>
-      </div>
+      </nav>
       <div style="margin-top:12px;">
         <a href="/ao/sample/" style="font-size:0.85rem;color:rgba(var(--amber),0.75);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='rgb(var(--amber))'" onmouseout="this.style.color='rgba(var(--amber),0.75)'">See what your first week looks like &rarr;</a>
       </div>
@@ -1106,7 +1106,7 @@
       </span>
     </footer>
 
-  </div>
+  </main>
 
   <script>
     // ── Code-generated agent network ──────────────────────
@@ -1444,26 +1444,6 @@
           });
       });
     })();
-  </script>
-  <script>
-  /* loop-W52: ao-landmarks (10%) — inject <main id="main-content"> + <nav aria-label="Main navigation"> */
-  (function(){
-    function apply(){
-      if (!window.LOOP_FLAGS) { setTimeout(apply,100); return; }
-      if (!window.LOOP_FLAGS.on('loop_ao_2026W52_landmarks')) return;
-      var c=document.querySelector('body>.container');
-      if(c&&!c.closest('main')){
-        var m=document.createElement('main'); m.id='main-content';
-        c.parentNode.insertBefore(m,c); m.appendChild(c);
-      }
-      var h=document.querySelector('.hero-ctas');
-      if(h&&!h.closest('nav')){
-        var n=document.createElement('nav'); n.setAttribute('aria-label','Main navigation');
-        h.parentNode.insertBefore(n,h); n.appendChild(h);
-      }
-    }
-    apply();
-  })();
   </script>
 </body>
 </html>
